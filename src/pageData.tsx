@@ -31,11 +31,20 @@ export const pageData = {
     about: "I started with a lot of technical interest in all kinds of hardware, especially guitar tube amps. Music pulled me into electronics, then into microcontrollers and IoT, and finally into software. After my first studies in “**Industrial Engineering**” in March 2022, I joined 42 Heilbronn (a project-based coding school) and finished the program plus an internship by December 2024. Software engineering, is not just a job for me, it is a passion. I enjoy reading and **reverse-engineering** code to keep learning and to find creative, fast, and elegant solutions.\n\nSince December 2024, I have been working as a “**Software Engineer & Head of IT**” at Arkadia Heilbronn gGmbH. Arkadia reimagines the education system with a focus on software engineering. I build and maintain our websites and internal tools. I designed and now maintain the on-site IT for the company and our coding school students, from networking and device management to CI/CD and observability. I like pragmatic, MVP-first iterations and refactoring toward good and clean code incorporating user feedback, with a focus on **full-stack engineering**.\n\nI am especially interested in Ethereum and privacy-preserving identity. Participating in **Ethereum hackathons** is one of my favorite things to do, prototyping ideas, learning from the community, and staying close to the ecosystem. When I am not coding or thinking about code, which is rare, you will find me tinkering with hardware, cars, or music gear.",
     workExperiences: [
         {
+            company: "COSMOS HN",
+            companyUrl: "https://www.cosmos-hn.de",
+            companyLogo: "/cosmos.jpg",
+            position: "Software Engineer & Head of IT",
+            startDate: new Date("2026-04-01"),
+            endDate: new Date("2026-11-01"),
+        },
+        {
             company: "Arkadia Heilbronn gGmbH",
             companyUrl: "https://arkadia.hn",
             companyLogo: "/arkadia.png",
             position: "Software Engineer & Head of IT",
             startDate: new Date("2024-12-01"),
+            endDate: new Date("2026-04-01"),
             description:
                 "At Arkadia Heilbronn, a company that runs a coding school and community tech programs, I build and maintain the company’s **multiple websites** and **internal/developer tools**, designed and now operate the entire on-site **IT infrastructure** used by staﬀ and students daily.",
         },
