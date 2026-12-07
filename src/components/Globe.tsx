@@ -1,152 +1,119 @@
 "use client";
 
-import createGlobe from "cobe";
-import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef } from "react";
+import createGlobe, { type COBEOptions } from "cobe";
+import { useEffect, useRef } from "react";
 
-interface GlobeMarker {
-    location: [number, number];
-}
+type LatLng = [number, number];
+type GlobeArc = { from: LatLng; to: LatLng };
 
 interface GlobeProps {
-    darkMode?: boolean;
-    width?: number;
-    focusTime?: number;
-    markers?: GlobeMarker[];
+    width: number;
+    markers: LatLng[];
+    arcs: GlobeArc[];
 }
 
-export type GlobeComponentRef = {
-    setFocus: (lat: number, long: number) => void;
-};
+const ARC_DRAW_DURATION = 1500;
+const ARC_DRAW_STAGGER = 100;
+const VISIBLE_THRESHOLD = 0.5;
 
-const GlobeComponent = forwardRef<GlobeComponentRef, GlobeProps>(
-    ({ width = 600, focusTime = 2500, markers = [], darkMode = false }, ref) => {
-        const globeRef = useRef<HTMLCanvasElement>(null);
-        const focusRef = useRef<[number, number] | null>(null);
-        const focusTimeout = useRef<NodeJS.Timeout | null>(null);
+const easeOutCubic = (t: number) => 1 - (1 - Math.min(Math.max(t, 0), 1)) ** 3;
 
-        const locationToAngles = (lat: number, long: number): [number, number] => {
-            const phi = Math.PI - ((long * Math.PI) / 180 - Math.PI / 2);
-            const theta = (lat * Math.PI) / 180;
-            return [phi, theta];
-        };
+export default function Globe({ width, markers, arcs }: GlobeProps) {
+    const canvasRef = useRef<HTMLCanvasElement>(null);
 
-        const shortestAngularDistance = (from: number, to: number): number => {
-            return ((to - from + Math.PI) % (Math.PI * 2)) - Math.PI;
-        };
+    useEffect(() => {
+        const canvas = canvasRef.current;
+        if (!canvas) {
+            return;
+        }
 
-        const normalizeAngle = (angle: number): number => {
-            return ((angle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-        };
+        const container = canvas.parentElement;
+        const globe = createGlobe(canvas, {
+            devicePixelRatio: 2,
+            width,
+            height: width,
+            phi: 0,
+            theta: 0.2,
+            dark: 0,
+            diffuse: 1.5,
+            mapSamples: 16000,
+            mapBrightness: 10,
+            baseColor: [1, 1, 1],
+            markerColor: [0.3, 0.45, 0.85],
+            glowColor: [0.703, 0.751, 0.95],
+            markers: markers.map((location) => ({ location, size: 0.025 })),
+            markerElevation: 0.01,
+            arcColor: [0.3, 0.45, 0.85],
+            arcWidth: 0.5,
+            arcHeight: 0.35,
+            arcs: arcs.map((arc) => ({ ...arc, progress: 0 })),
+            opacity: 0.7,
+        });
 
-        const setFocus = (lat: number, long: number) => {
-            focusRef.current = locationToAngles(lat, long);
-        };
+        if (canvas.parentElement === container) {
+            return;
+        }
 
-        useImperativeHandle(ref, () => ({
-            setFocus,
-        }));
-
-        const mappedMarkers = useMemo(
-            () =>
-                markers.map(({ location }) => ({
-                    location,
-                    size: 0.07,
-                })),
-            [markers],
+        let isVisible = false;
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries.some((entry) => entry.intersectionRatio >= VISIBLE_THRESHOLD)) {
+                    isVisible = true;
+                    observer.disconnect();
+                }
+            },
+            { threshold: VISIBLE_THRESHOLD },
         );
+        observer.observe(canvas);
 
-        useEffect(() => {
-            let phi = 0;
-            let currentPhi = 0;
-            let currentTheta = 0;
-            let focusPhi = 0;
-            let focusTheta = 0;
+        let phi = 0;
+        let drawStart: number | null = null;
+        let arcsDrawn = arcs.length === 0;
+        let frame = requestAnimationFrame(function render(time) {
+            phi += 0.003;
+            const state: Partial<COBEOptions> = { phi };
 
-            if (!globeRef.current) {
-                return;
+            if (isVisible && !arcsDrawn) {
+                drawStart ??= time;
+                const elapsed = time - drawStart;
+                state.arcs = arcs.map((arc, i) => ({
+                    ...arc,
+                    progress: easeOutCubic((elapsed - i * ARC_DRAW_STAGGER) / ARC_DRAW_DURATION),
+                }));
+                arcsDrawn = elapsed >= ARC_DRAW_DURATION + (arcs.length - 1) * ARC_DRAW_STAGGER;
             }
 
-            const globe = createGlobe(globeRef.current, {
-                devicePixelRatio: 2,
-                width: width * 2,
-                height: width * 2,
-                phi: 0,
-                theta: 0,
-                dark: darkMode ? 1 : 0,
-                diffuse: 2,
-                opacity: 0.9,
-                mapSamples: 16000,
-                mapBrightness: darkMode ? 1.5 : 4,
-                baseColor: darkMode ? [0, 0, 0] : [1, 1, 1],
-                markerColor: [0.1, 0.8, 1],
-                glowColor: darkMode ? [0.3, 0.3, 0.3] : [0.2118, 0.4039, 0.9686],
-                markers: mappedMarkers,
-                onRender: (state) => {
-                    if (focusRef.current) {
-                        if (!focusTimeout.current) {
-                            focusTimeout.current = setTimeout(() => {
-                                focusRef.current = null;
-                                focusTimeout.current = null;
-                            }, focusTime);
-                        }
-                    } else if (focusTimeout.current) {
-                        clearTimeout(focusTimeout.current);
-                        focusTimeout.current = null;
-                    }
+            globe.update(state);
+            frame = requestAnimationFrame(render);
+        });
 
-                    if (!focusRef.current) {
-                        focusTheta = 0;
-                        phi += 0.005;
-                        focusPhi = phi;
-                    } else {
-                        [focusPhi, focusTheta] = focusRef.current;
-                    }
+        canvas.style.opacity = "1";
 
-                    const deltaPhi = shortestAngularDistance(normalizeAngle(currentPhi), focusPhi);
-                    currentPhi += deltaPhi * 0.05;
-                    currentTheta += (focusTheta - currentTheta) * 0.05;
-                    state.phi = currentPhi;
-                    state.theta = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, currentTheta));
-                    state.width = state.height = width * 2;
-                },
-            });
+        return () => {
+            cancelAnimationFrame(frame);
+            observer.disconnect();
+            globe.destroy();
+            if (canvas.parentElement && canvas.parentElement !== container) {
+                canvas.parentElement.replaceWith(canvas);
+            }
+        };
+    }, [width, markers, arcs]);
 
-            globeRef.current.style.opacity = "1";
-
-            return () => {
-                globe.destroy();
-                if (focusTimeout.current) {
-                    clearTimeout(focusTimeout.current);
-                }
-            };
-        }, [width, focusTime, mappedMarkers, darkMode]);
-
-        return (
-            <div
+    return (
+        <div style={{ width, aspectRatio: "1" }}>
+            <canvas
+                ref={canvasRef}
                 style={{
-                    width,
-                    maxWidth: width,
-                    aspectRatio: "1",
-                    margin: "auto",
-                    position: "relative",
+                    width: "100%",
+                    height: "100%",
+                    borderRadius: "50%",
+                    contain: "layout paint size",
+                    background:
+                        "radial-gradient(circle closest-side, rgb(54 103 247 / 0.25) 80%, rgb(54 103 247 / 0.08) 88%, transparent 96%)",
+                    opacity: 0,
+                    transition: "opacity 0.8s ease",
                 }}
-            >
-                <canvas
-                    ref={globeRef}
-                    style={{
-                        width: "100%",
-                        height: "100%",
-                        cursor: "auto",
-                        contain: "layout paint size",
-                        opacity: 0,
-                        transition: "opacity 1s ease",
-                    }}
-                />
-            </div>
-        );
-    },
-);
-
-GlobeComponent.displayName = "Globe";
-
-export default GlobeComponent;
+            />
+        </div>
+    );
+}

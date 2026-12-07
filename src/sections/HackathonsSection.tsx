@@ -34,12 +34,18 @@ export default function HackathonsSection({ hackathons, description }: Hackathon
         <BaseSection title="Hackathons">
             <RenderedText text={description} />
             <div className="flex flex-col items-center md:flex-row gap-x-5">
-                <div className="md:scale-115 md:sticky md:top-0 md:self-start">
+                <div className="md:scale-115 md:sticky md:top-8 md:self-start">
                     <GlobeComponent
                         width={315}
-                        markers={hackathons.map((hackathon) => ({
-                            location: hackathon.locationPoint as [number, number],
-                        }))}
+                        markers={hackathons.map((hackathon) => hackathon.locationPoint as [number, number])}
+                        arcs={hackathons
+                            .filter(
+                                (hackathon) => hackathon.locationPoint.join() !== hackathon.livingLocationPoint.join(),
+                            )
+                            .map((hackathon) => ({
+                                from: hackathon.livingLocationPoint as [number, number],
+                                to: hackathon.locationPoint as [number, number],
+                            }))}
                     />
                 </div>
                 <ul className="hackathons-list">
