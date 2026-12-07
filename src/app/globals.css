@@ -133,8 +133,18 @@
 }
 
 .hackathon-list-item {
-    @apply relative ml-[19.5px] md:ml-[22.5px] py-3;
-    @apply before:absolute before:left-0 before:top-0 before:bottom-0 before:border-l before:border-foreground/15 before:-z-10;
-    @apply first:before:top-[15%];
-    @apply last:before:bottom-[75%];
+    @apply overflow-y-clip ml-[19.5px] md:ml-[22.5px] py-3;
+}
+
+.hackathon-list-logo {
+    @apply relative self-center;
+    @apply before:absolute before:left-1/2 before:-inset-y-[100vh] before:-translate-x-1/2 before:border-l before:border-foreground/15 before:-z-10;
+}
+
+.hackathon-list-item:first-child .hackathon-list-logo {
+    @apply before:top-1/2;
+}
+
+.hackathon-list-item:last-child .hackathon-list-logo {
+    @apply before:bottom-1/2;
 }

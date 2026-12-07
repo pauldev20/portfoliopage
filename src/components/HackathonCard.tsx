@@ -104,7 +104,9 @@ export function HackathonCard({
         <li className={cn("hackathon-list-item", className)}>
             <div className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-2 -ml-[19.5px] md:-ml-[21.5px]">
                 {/* Image */}
-                <RoundImage className="self-center" image={image ?? ""} alt={title} />
+                <div className="hackathon-list-logo">
+                    <RoundImage image={image ?? ""} alt={title} />
+                </div>
 
                 {/* Header */}
                 <div className="space-y-1">
