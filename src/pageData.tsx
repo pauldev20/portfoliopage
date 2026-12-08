@@ -58,7 +58,7 @@ export const pageData = {
             startDate: new Date("2023-08-01"),
             endDate: new Date("2024-01-01"),
             description:
-                "At synthavo, a company specializing in AI-powered replacement part recognition for industrial machinery, I developed several internal **workflow optimization tools**, enhanced the company’s **web app + backend**, and improved the **AI data pipeline** for better performance and eﬃciency.",
+                "At synthavo, a company specializing in AI-powered replacement part recognition for industrial machinery, I developed several internal **workflow optimization tools**, enhanced the company’s **web app + backend**, and improved the **AI data pipeline** for better performance and efficiency.",
         },
         {
             company: "Paul Geeser - Self-Employed",
@@ -124,6 +124,9 @@ export const pageData = {
         "Blockchain",
         "Electrical Engineering",
         "Embedded Systems",
+        "PCB Design",
+        "MQTT",
+        "Zigbee",
         "Technical Writing",
         "Documentation Writing",
     ],
@@ -406,7 +409,7 @@ export const pageData = {
             locationPoint: [13.7524938, 100.4935089],
             livingLocationPoint: [49.1427, 9.2109],
             description:
-                "Built a oracle platform similar to UMA, which utilizes WorldID to minimize the risk that the oracle is manipulated through stake-based governance.",
+                "Built an oracle platform similar to UMA, which utilizes WorldID to minimize the risk that the oracle is manipulated through stake-based governance.",
             startDate: new Date("2024-11-15"),
             endDate: new Date("2024-11-17"),
             prizes: [
@@ -515,7 +518,7 @@ export const pageData = {
             ],
         },
         {
-            title: "ETHGlobal Bueenos Aires",
+            title: "ETHGlobal Buenos Aires",
             category: "Crypto/Blockchain",
             logo: "/hackathons/ethbuenosaires.png",
             location: "Buenos Aires, Argentina",
@@ -524,7 +527,7 @@ export const pageData = {
             startDate: new Date("2025-11-21"),
             endDate: new Date("2025-11-23"),
             description:
-                "Built a improved search engine for ETHGlobal hackathon projects, which allows you to efficiently search for projects by advanced filters.",
+                "Built an improved search engine for ETHGlobal hackathon projects, which allows you to efficiently search for projects by advanced filters.",
             links: [
                 {
                     title: "GitHub",
