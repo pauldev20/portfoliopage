@@ -28,7 +28,7 @@ export const pageData = {
             icon: faLinkedinIn,
         },
     ],
-    about: "I started with a lot of technical interest in all kinds of hardware, especially guitar tube amps. Music pulled me into electronics, then into microcontrollers and IoT, and finally into software. After my first studies in “**Industrial Engineering**” in March 2022, I joined 42 Heilbronn (a project-based coding school) and finished the program plus an internship by December 2024. Software engineering, is not just a job for me, it is a passion. I enjoy reading and **reverse-engineering** code to keep learning and to find creative, fast, and elegant solutions.\n\nSince December 2024, I have been working as a “**Software Engineer & Head of IT**” at Arkadia Heilbronn gGmbH. Arkadia reimagines the education system with a focus on software engineering. I build and maintain our websites and internal tools. I designed and now maintain the on-site IT for the company and our coding school students, from networking and device management to CI/CD and observability. I like pragmatic, MVP-first iterations and refactoring toward good and clean code incorporating user feedback, with a focus on **full-stack engineering**.\n\nI am especially interested in Ethereum and privacy-preserving identity. Participating in **Ethereum hackathons** is one of my favorite things to do, prototyping ideas, learning from the community, and staying close to the ecosystem. When I am not coding or thinking about code, which is rare, you will find me tinkering with hardware, cars, or music gear.",
+    about: "I started with a lot of technical interest in all kinds of hardware, especially guitar tube amps. Music pulled me into electronics, then into microcontrollers and IoT, and finally into software. After first studying “**Industrial Engineering**”, I joined 42 Heilbronn (a project-based coding school) in March 2022 and finished the program plus an internship by December 2024. I enjoy reading and **reverse-engineering** code to keep learning and to find creative, fast, and elegant solutions.\n\nFrom December 2024 to April 2026, I worked as a “**Software Engineer & Head of IT**” at Arkadia Heilbronn gGmbH. Arkadia reimagines the education system with a focus on software engineering. I built its websites and internal tools and designed and operated the on-site IT, from networking and device management to CI/CD and observability. After that, I built and ran the tech behind **NXTSpace** at COSMOS HN, a makerspace with 1,000+ student members, from the member intranet to NFC locks and air quality sensors that I built from PCB to firmware. I like building a first version quickly, then improving it with user feedback and refactoring toward clean code, with a focus on **full-stack engineering**.\n\nI am especially interested in Ethereum and privacy-preserving identity. Participating in **Ethereum hackathons** is one of my favorite things to do, prototyping ideas, learning from the community, and staying close to the ecosystem. When I am not coding or thinking about code, which is rare, you will find me tinkering with hardware, cars, or music gear.",
     workExperiences: [
         {
             company: "COSMOS HN",
@@ -37,6 +37,8 @@ export const pageData = {
             position: "Software Engineer & Head of IT",
             startDate: new Date("2026-04-01"),
             endDate: new Date("2026-11-01"),
+            description:
+                "At COSMOS HN, an innovation initiative in Heilbronn, I built and ran the tech behind **NXTSpace**, a makerspace with 1,000+ student members. I built the **member intranet** and, **from PCB to firmware to backend**, an **NFC access system** for doors, lockers and machines and an **air quality sensor network**. I also set up the **WiFi and LAN** and kept the IT and machines running.",
         },
         {
             company: "Arkadia Heilbronn gGmbH",
@@ -46,7 +48,7 @@ export const pageData = {
             startDate: new Date("2024-12-01"),
             endDate: new Date("2026-04-01"),
             description:
-                "At Arkadia Heilbronn, a company that runs a coding school and community tech programs, I build and maintain the company’s **multiple websites** and **internal/developer tools**, designed and now operate the entire on-site **IT infrastructure** used by staﬀ and students daily.",
+                "At Arkadia Heilbronn, a company that runs a coding school and community tech programs, I built and maintained the company’s **multiple websites** and **internal/developer tools**, and designed and operated the entire on-site **IT infrastructure** used by staff and students daily.",
         },
         {
             company: "synthavo GmbH",
